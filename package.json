@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node backend/src/app.js",
     "dev": "pnpm --filter backend --filter frontend --parallel dev",
     "dev:all": "pnpm -r --parallel dev",
     "dev:backend": "pnpm --filter backend dev",

@@ -10,15 +10,19 @@ import Footer from './Footer.jsx';
 export default function Layout({ children }) {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const isAuthRoute =
+    location.pathname === '/login' || location.pathname === '/register';
 
   return (
     <div className="antigravity-layout min-h-screen flex flex-col bg-brand-bg text-text-primary overflow-x-clip">
       <Navbar />
       <main
-        className={`flex-1 w-full mx-auto py-6 min-w-0 ${
-          isAdminRoute
-            ? 'max-w-[1536px] px-3 sm:px-6 lg:px-8'
-            : 'max-w-7xl px-4 sm:px-6'
+        className={`flex-1 w-full min-w-0 ${
+          isAuthRoute
+            ? ''
+            : isAdminRoute
+              ? 'mx-auto py-6 max-w-[1536px] px-3 sm:px-6 lg:px-8'
+              : 'mx-auto py-6 max-w-7xl px-4 sm:px-6'
         }`}
       >
         {children}
